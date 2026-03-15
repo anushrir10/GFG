@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gfg-green: #00a651;
+    --gfg-green-glow: rgba(0, 166, 81, 0.4);
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    @apply bg-gfg-dark text-gfg-text font-sans antialiased selection:bg-gfg-primary/30 selection:text-gfg-primary cursor-default overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(0, 166, 81, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(0, 166, 81, 0.05) 0%, transparent 50%);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gfg-dark-border rounded-full hover:bg-gfg-primary/50 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-gfg-dark-card/60 backdrop-blur-xl border border-white/5 shadow-2xl rounded-2xl transition-all duration-300;
+  }
+  
+  .glass-card-hover {
+    @apply hover:bg-gfg-dark-card/80 hover:border-gfg-primary/30 hover:shadow-gfg-primary/10;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 166, 81, 0.5);
+  }
+
+  .btn-premium {
+    @apply relative px-6 py-2.5 bg-gfg-primary text-white font-semibold rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-gfg-primary/20 hover:shadow-gfg-primary/40;
+  }
+
+  .input-premium {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-gfg-primary/50 focus:ring-1 focus:ring-gfg-primary/50 text-gfg-text transition-all duration-300 placeholder:text-zinc-600;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-500;
+  }
+
+  .gradient-green {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gfg-primary to-emerald-400;
+  }
+
+  /* Effect 2: Card Hover Depth Effect */
+  .glass-card-hover {
+    @apply hover:-translate-y-2 hover:bg-gfg-dark-card/90 hover:border-gfg-primary/50 hover:shadow-[0_15px_40px_-10px_rgba(0,166,81,0.3)] transition-all duration-300;
+  }
+
+  /* Effect 4: Button Glow Interactions */
+  .btn-premium {
+    @apply relative px-6 py-2.5 bg-gfg-primary text-white font-semibold rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-gfg-primary/30 hover:shadow-[0_0_20px_rgba(0,166,81,0.6)] hover:brightness-110;
+  }
+}
+
+/* --- Animated Background Keyframes --- */
+@keyframes code-fall {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes drift-blob {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(30px, -50px) scale(1.1); opacity: 0.4; }
+  66% { transform: translate(-20px, 20px) scale(0.9); opacity: 0.2; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+}
+
+@keyframes pulse-grid {
+  0% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+  100% { opacity: 0.03; }
+}
+
+.animate-code-fall {
+  animation: code-fall linear infinite;
+}
+
+.animate-drift-1 {
+  animation: drift-blob 15s ease-in-out infinite;
+}
+
+.animate-drift-2 {
+  animation: drift-blob 20s ease-in-out infinite reverse;
+}
+
+.animate-drift-3 {
+  animation: drift-blob 25s ease-in-out infinite 5s;
+}
+
+.animate-pulse-grid {
+  animation: pulse-grid 8s ease-in-out infinite;
+}
