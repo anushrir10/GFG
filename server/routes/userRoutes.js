@@ -8,6 +8,5 @@ router.get('/leaderboard', userController.getLeaderboard);
 router.get('/network', userController.getSkillNetwork);
 router.get('/all', userController.getAllUsers);
 router.put('/avatar', authMiddleware, userController.updateAvatar);
-router.put("/avatar", authMiddleware, updateAvatar);
 
 module.exports = router;

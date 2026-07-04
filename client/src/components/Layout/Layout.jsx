@@ -1,28 +1,30 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import Sidebar from './Sidebar';
+import FloatingNavbar from './FloatingNavbar';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Layout = () => {
     return (
-        <div className="flex h-screen bg-gfg-dark overflow-hidden flex-col md:flex-row">
-            <Sidebar />
+        <div className="min-h-screen bg-campus-bg-darker overflow-x-hidden relative flex flex-col">
+            {/* Background Aesthetics */}
+            <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+                <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] bg-campus-primary/10 rounded-full blur-[150px] animate-fluid" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-campus-secondary/15 rounded-full blur-[130px] animate-fluid" style={{ animationDelay: '-7s' }} />
+                <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] bg-campus-primary/5 rounded-full blur-[100px] animate-fluid" style={{ animationDelay: '-3s' }} />
+            </div>
+
+            <FloatingNavbar />
             
             {/* Main Content Area */}
-            <div className="flex-1 flex flex-col md:ml-72 transition-all duration-300 relative">
-                {/* Background Blobs for Main Content */}
-                <div className="absolute top-0 right-0 w-full h-full overflow-hidden z-0 pointer-events-none opacity-30">
-                    <div className="absolute -top-48 -right-48 w-96 h-96 bg-gfg-primary/5 rounded-full blur-[100px]" />
-                </div>
-
-                <main className="flex-1 overflow-x-hidden overflow-y-auto p-6 md:p-10 relative z-10">
+            <div className="flex-1 transition-all duration-300 relative z-10 pt-24 md:pt-32">
+                <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={window.location.pathname}
-                            initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 1.02, y: -10 }}
-                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                         >
                             <Outlet />
                         </motion.div>

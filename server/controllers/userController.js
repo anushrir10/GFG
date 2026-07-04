@@ -84,12 +84,14 @@ exports.updateAvatar = async (req, res) => {
         user.avatar = req.body.avatar;
 
         await user.save();
-
-        res.json({
-            success: true,
-            message: "Avatar saved successfully"
+        res.json({ 
+            success: true, 
+            message: "Avatar saved successfully",
+            user: {
+                ...user.toObject(),
+                avatar: user.avatar
+            }
         });
-
     } catch (err) {
 
         console.error("AVATAR_SAVE_ERROR", err);

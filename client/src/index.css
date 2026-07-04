@@ -4,17 +4,30 @@
 
 @layer base {
   :root {
-    --gfg-green: #00a651;
-    --gfg-green-glow: rgba(0, 166, 81, 0.4);
-    --glass-bg: rgba(20, 20, 20, 0.7);
+    --campus-primary: #6366F1;
+    --campus-secondary: #22D3EE;
+    --campus-bg: #0F172A;
+    --campus-bg-dark: #020617;
+    --glass-bg: rgba(30, 41, 59, 0.6);
     --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --text-primary: #E2E8F0;
+    --text-secondary: #94A3B8;
   }
 
   body {
-    @apply bg-gfg-dark text-gfg-text font-sans antialiased selection:bg-gfg-primary/30 selection:text-gfg-primary cursor-default overflow-x-hidden;
+    @apply bg-campus-bg-darker text-text-primary font-sans antialiased selection:bg-campus-primary/30 selection:text-white cursor-default overflow-x-hidden;
+    background-color: #0F172A;
     background-image: 
-      radial-gradient(circle at 0% 0%, rgba(0, 166, 81, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 100% 100%, rgba(0, 166, 81, 0.05) 0%, transparent 50%);
+      radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-white;
+    letter-spacing: -0.025em;
   }
 
   /* Custom Scrollbar */
@@ -25,87 +38,64 @@
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gfg-dark-border rounded-full hover:bg-gfg-primary/50 transition-colors;
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
   }
 }
 
 @layer utilities {
+  .glass-panel {
+    @apply bg-glass-card backdrop-blur-md border border-white/10 shadow-2xl;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  }
+
   .glass-card {
-    @apply bg-gfg-dark-card/60 backdrop-blur-xl border border-white/5 shadow-2xl rounded-2xl transition-all duration-300;
+    @apply glass-panel rounded-2xl transition-all duration-500 ease-out;
   }
   
   .glass-card-hover {
-    @apply hover:bg-gfg-dark-card/80 hover:border-gfg-primary/30 hover:shadow-gfg-primary/10;
+    @apply hover:bg-white/[0.08] hover:border-white/20 hover:shadow-campus-primary/20 hover:-translate-y-1;
   }
 
   .text-glow {
-    text-shadow: 0 0 10px rgba(0, 166, 81, 0.5);
+    text-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
   }
 
-  .btn-premium {
-    @apply relative px-6 py-2.5 bg-gfg-primary text-white font-semibold rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-gfg-primary/20 hover:shadow-gfg-primary/40;
+  .btn-glass {
+    @apply relative px-6 py-2.5 bg-primary-gradient text-white font-bold rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-campus-primary/40;
   }
 
-  .input-premium {
-    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-gfg-primary/50 focus:ring-1 focus:ring-gfg-primary/50 text-gfg-text transition-all duration-300 placeholder:text-zinc-600;
+  .btn-glass::after {
+    content: '';
+    @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 hover:opacity-100;
+  }
+
+  .input-glass {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-campus-primary/50 focus:ring-1 focus:ring-campus-primary/50 text-text-primary transition-all duration-300 placeholder:text-text-secondary/50 backdrop-blur-sm;
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-text-primary to-text-secondary font-bold;
   }
 
-  .gradient-green {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gfg-primary to-emerald-400;
+  .gradient-campus {
+    @apply bg-clip-text text-transparent bg-primary-gradient;
   }
 
-  /* Effect 2: Card Hover Depth Effect */
-  .glass-card-hover {
-    @apply hover:-translate-y-2 hover:bg-gfg-dark-card/90 hover:border-gfg-primary/50 hover:shadow-[0_15px_40px_-10px_rgba(0,166,81,0.3)] transition-all duration-300;
-  }
-
-  /* Effect 4: Button Glow Interactions */
-  .btn-premium {
-    @apply relative px-6 py-2.5 bg-gfg-primary text-white font-semibold rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-gfg-primary/30 hover:shadow-[0_0_20px_rgba(0,166,81,0.6)] hover:brightness-110;
+  .glass-navbar {
+    @apply fixed top-6 left-1/2 -translate-x-1/2 px-6 py-3 glass-panel rounded-full z-50 flex items-center gap-6 border-white/20;
+    width: max-content;
+    max-width: 90vw;
   }
 }
 
 /* --- Animated Background Keyframes --- */
-@keyframes code-fall {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 0.5; }
-  90% { opacity: 0.5; }
-  100% { transform: translateY(100vh); opacity: 0; }
+@keyframes fluid-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -70px) scale(1.2); }
+  66% { transform: translate(-30px, 40px) scale(0.8); }
+  100% { transform: translate(0, 0) scale(1); }
 }
 
-@keyframes drift-blob {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-  33% { transform: translate(30px, -50px) scale(1.1); opacity: 0.4; }
-  66% { transform: translate(-20px, 20px) scale(0.9); opacity: 0.2; }
-  100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-}
-
-@keyframes pulse-grid {
-  0% { opacity: 0.03; }
-  50% { opacity: 0.08; }
-  100% { opacity: 0.03; }
-}
-
-.animate-code-fall {
-  animation: code-fall linear infinite;
-}
-
-.animate-drift-1 {
-  animation: drift-blob 15s ease-in-out infinite;
-}
-
-.animate-drift-2 {
-  animation: drift-blob 20s ease-in-out infinite reverse;
-}
-
-.animate-drift-3 {
-  animation: drift-blob 25s ease-in-out infinite 5s;
-}
-
-.animate-pulse-grid {
-  animation: pulse-grid 8s ease-in-out infinite;
+.animate-fluid {
+  animation: fluid-drift 20s ease-in-out infinite;
 }

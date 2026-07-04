@@ -8,5 +8,6 @@ router.get('/', teamPostController.getPosts);
 router.get('/my-teams', authMiddleware, teamPostController.getMyTeams);
 router.post('/:id/request', authMiddleware, teamPostController.requestToJoin);
 router.put('/:id/request/:requestId', authMiddleware, teamPostController.respondToJoinRequest);
+router.delete('/:id', authMiddleware, teamPostController.deletePost);
 
 module.exports = router;

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, ExternalLink, Filter, Code2, Globe, LayoutTemplate, Terminal } from 'lucide-react';
+import { Calendar, Clock, Trophy, ExternalLink, Filter, Search, Sparkles, Zap, Cpu, Bell, Star, LayoutGrid, CheckCircle2, Globe, Server, ArrowRight, Activity } from 'lucide-react';
+import GlassCard from '../components/UI/GlassCard';
+import PrimaryButton from '../components/UI/PrimaryButton';
 
 const CountdownTimer = ({ targetDate }) => {
     const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -26,11 +28,11 @@ const CountdownTimer = ({ targetDate }) => {
     }, [targetDate]);
 
     return (
-        <div className="flex gap-2">
+        <div className="flex gap-4 justify-center">
             {Object.entries(timeLeft).map(([unit, value]) => (
-                <div key={unit} className="flex flex-col items-center bg-white/5 border border-white/10 rounded-lg p-2 min-w-[50px]">
-                    <span className="text-lg font-black text-white">{value.toString().padStart(2, '0')}</span>
-                    <span className="text-[9px] uppercase tracking-widest text-gfg-text-muted">{unit}</span>
+                <div key={unit} className="flex flex-col items-center bg-black/60 border border-white/5 rounded-[2rem] p-4 min-w-[75px] shadow-2xl backdrop-blur-xl ring-1 ring-white/5">
+                    <span className="text-3xl font-black text-white tracking-tighter italic">{value.toString().padStart(2, '0')}</span>
+                    <span className="text-[9px] uppercase font-black tracking-[0.3em] text-slate-500 mt-2 italic">{unit}</span>
                 </div>
             ))}
         </div>
@@ -51,185 +53,229 @@ const ContestCalendar = () => {
     const contests = [
         {
             id: 1,
-            name: "GeeksforGeeks Weekly Coding Contest 145",
+            title: "Neural Incursion 145",
             platform: "GeeksforGeeks",
-            date: getFutureDate(2, 4),
+            startTime: getFutureDate(2, 4),
             duration: "90 Mins",
-            url: "https://practice.geeksforgeeks.org/contest/gfg-weekly-coding-contest-145",
-            icon: <Code2 className="w-5 h-5" />,
-            color: "text-gfg-primary"
+            link: "https://practice.geeksforgeeks.org/contest/gfg-weekly-coding-contest-145",
         },
         {
             id: 2,
-            name: "LeetCode Weekly Contest 390",
+            title: "Global Protocol 390",
             platform: "LeetCode",
-            date: getFutureDate(3, 1),
+            startTime: getFutureDate(3, 1),
             duration: "90 Mins",
-            url: "https://leetcode.com/contest/",
-            icon: <LayoutTemplate className="w-5 h-5" />,
-            color: "text-amber-500"
+            link: "https://leetcode.com/contest/",
         },
         {
             id: 3,
-            name: "Codeforces Round 935 (Div. 2)",
+            title: "Regional Sync Round 935",
             platform: "Codeforces",
-            date: getFutureDate(0, 12),
+            startTime: getFutureDate(0, 12),
             duration: "120 Mins",
-            url: "https://codeforces.com/contests",
-            icon: <Globe className="w-5 h-5" />,
-            color: "text-blue-500"
+            link: "https://codeforces.com/contests",
         },
         {
             id: 4,
-            name: "HackerRank ProjectEuler+",
+            title: "Euler Optimization+",
             platform: "HackerRank",
-            date: getFutureDate(5, 6),
+            startTime: getFutureDate(5, 6),
             duration: "180 Mins",
-            url: "https://www.hackerrank.com/contests",
-            icon: <Terminal className="w-5 h-5" />,
-            color: "text-emerald-500"
+            link: "https://www.hackerrank.com/contests",
         },
         {
             id: 5,
-            name: "GeeksforGeeks Job-A-Thon 28",
+            title: "High-Priority Hiring Protocol",
             platform: "GeeksforGeeks",
-            date: getFutureDate(8, 0),
+            startTime: getFutureDate(8, 0),
             duration: "150 Mins",
-            url: "https://practice.geeksforgeeks.org/contest/job-a-thon-exclusive-hiring-challenge-for-maang",
-            icon: <Code2 className="w-5 h-5" />,
-            color: "text-gfg-primary"
+            link: "https://practice.geeksforgeeks.org/contest/job-a-thon-exclusive-hiring-challenge-for-maang",
         },
         {
             id: 6,
-            name: "LeetCode Biweekly Contest 127",
+            title: "Biweekly Neural Sync 127",
             platform: "LeetCode",
-            date: getFutureDate(1, 15),
+            startTime: getFutureDate(1, 15),
             duration: "90 Mins",
-            url: "https://leetcode.com/contest/",
-            icon: <LayoutTemplate className="w-5 h-5" />,
-            color: "text-amber-500"
+            link: "https://leetcode.com/contest/",
         }
     ];
 
-    const platforms = ['All', 'GeeksforGeeks', 'Codeforces', 'LeetCode', 'HackerRank'];
+    const calculateTimeLeft = (targetDate) => {
+        const difference = new Date(targetDate).getTime() - new Date().getTime();
+        if (difference <= 0) return "Ended";
 
-    const filteredContests = filter === 'All' 
-        ? contests 
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / 1000 / 60)) % 60;
+
+        if (days > 0) return `${days}d ${hours}h`;
+        if (hours > 0) return `${hours}h ${minutes}m`;
+        return `${minutes}m`;
+    };
+
+    const filteredContests = filter === 'All'
+        ? contests
         : contests.filter(c => c.platform === filter);
 
     return (
-        <div className="max-w-7xl mx-auto pb-20 px-4">
+        <div className="max-w-7xl mx-auto pb-40 px-6 relative">
             {/* Header */}
-            <motion.div 
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center mb-12"
-            >
-                <div className="w-16 h-16 bg-gfg-primary/10 rounded-2xl flex items-center justify-center border border-gfg-primary/20 mx-auto mb-6">
-                    <Calendar className="w-8 h-8 text-gfg-primary" />
-                </div>
-                <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight mb-4">
-                    Contest <span className="gradient-green">Calendar</span>
-                </h1>
-                <p className="text-gfg-text-muted text-lg font-medium max-w-2xl mx-auto">
-                    Stay updated with upcoming coding contests.
-                </p>
-            </motion.div>
+            <div className="flex flex-col items-center text-center space-y-8 mb-24">
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="w-20 h-20 bg-gradient-to-br from-campus-primary to-campus-secondary rounded-[2rem] flex items-center justify-center shadow-[0_0_50px_rgba(99,102,241,0.3)] border border-white/20"
+                >
+                    <Calendar className="w-10 h-10 text-white" />
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="space-y-4"
+                >
+                    <h1 className="text-6xl md:text-9xl font-black text-white tracking-tighter uppercase italic leading-[0.8]">
+                        Protocol <span className="gradient-text">Scheduler</span>
+                    </h1>
+                    <p className="text-slate-500 max-w-2xl mx-auto font-black uppercase text-[10px] tracking-[0.5em] italic pt-4">
+                        Synchronize with global competitive pulses. Authorize participation in upcoming high-stakes protocols.
+                    </p>
+                </motion.div>
+            </div>
 
             {/* Filters */}
-            <motion.div 
-                initial={{ opacity: 0, y: 10 }}
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="flex flex-wrap items-center justify-center gap-3 mb-12 bg-white/[0.02] p-4 rounded-2xl border border-white/5 w-fit mx-auto"
+                className="flex flex-wrap gap-4 items-center bg-white/5 p-3 rounded-[3rem] border border-white/5 backdrop-blur-3xl shadow-2xl ring-1 ring-white/5 w-fit mx-auto mb-20"
             >
-                <Filter className="w-4 h-4 text-gfg-text-muted mr-2" />
-                {platforms.map(p => (
-                    <button
-                        key={p}
-                        onClick={() => setFilter(p)}
-                        className={`px-4 py-2 rounded-xl text-sm font-black tracking-widest uppercase transition-all duration-300 ${
-                            filter === p 
-                            ? 'bg-gfg-primary text-white shadow-lg shadow-gfg-primary/20 scale-105'
-                            : 'bg-white/5 text-gfg-text-muted hover:bg-white/10 hover:text-white border border-white/5'
-                        }`}
-                    >
-                        {p}
-                    </button>
-                ))}
+                <button
+                    onClick={() => setFilter('All')}
+                    className={`px-8 py-4 rounded-[1.5rem] text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic flex items-center gap-3 font-bold ${filter === 'All' ? 'bg-white text-black shadow-2xl scale-105' : 'text-slate-500 hover:text-white hover:bg-white/5'}`}
+                >
+                    <LayoutGrid className="w-4 h-4" /> Global Feed
+                </button>
+                <button
+                    onClick={() => setFilter('GeeksforGeeks')}
+                    className={`px-8 py-4 rounded-[1.5rem] text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic flex items-center gap-3 font-bold ${filter === 'GeeksforGeeks' ? 'bg-[#2F8D46] text-white shadow-2xl scale-105' : 'text-slate-500 hover:text-[#2F8D46] hover:bg-[#2F8D46]/5'}`}
+                >
+                    <Star className="w-4 h-4" /> GfG Protocol
+                </button>
+                <button
+                    onClick={() => setFilter('Codeforces')}
+                    className={`px-8 py-4 rounded-[1.5rem] text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-500 italic flex items-center gap-3 font-bold ${filter === 'Codeforces' ? 'bg-blue-500 text-white shadow-2xl scale-105' : 'text-slate-500 hover:text-blue-400 hover:bg-blue-500/5'}`}
+                >
+                    <Cpu className="w-4 h-4" /> Codeforces
+                </button>
             </motion.div>
 
             {/* Grid */}
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                 <AnimatePresence mode="popLayout">
                     {filteredContests.map((contest, i) => {
-                        const contestDate = new Date(contest.date);
                         return (
-                            <motion.div 
+                            <GlassCard
                                 key={contest.id}
-                                layout
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.3, delay: i * 0.05 }}
-                                className="glass-card glass-card-hover p-6 flex flex-col group overflow-hidden relative"
+                                className="relative flex flex-col group overflow-hidden rounded-[3.5rem] shadow-2xl p-0"
                             >
-                                {/* Platform Badge */}
-                                <div className="absolute top-0 right-0 p-4">
-                                    <span className={`flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest ${contest.color}`}>
-                                        {contest.icon}
-                                        {contest.platform}
-                                    </span>
-                                </div>
+                                <div className={`h-4 ${
+                                    contest.platform === 'GeeksforGeeks' ? 'bg-emerald-500' :
+                                    contest.platform === 'Codeforces' ? 'bg-blue-500' :
+                                    contest.platform === 'LeetCode' ? 'bg-amber-500' : 'bg-rose-500'
+                                } opacity-50 group-hover:opacity-100 transition-opacity`} />
+                                
+                                <div className="p-10 space-y-8 flex-1 flex flex-col relative">
+                                    <div className="flex justify-between items-start">
+                                        <div className="flex items-center gap-3 px-4 py-2 bg-white/5 rounded-xl border border-white/5">
+                                            <Globe className="w-3 h-3 text-text-secondary" />
+                                            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-text-secondary">{contest.platform}</span>
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <button className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all shadow-xl group/fav font-bold">
+                                                <Star size={14} className="text-text-secondary group-hover/fav:text-amber-400 group-hover/fav:scale-110 transition-all" />
+                                            </button>
+                                            <button className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all shadow-xl font-bold">
+                                                <Bell size={14} className="text-text-secondary" />
+                                            </button>
+                                        </div>
+                                    </div>
 
-                                {/* Content */}
-                                <div className="mt-8 mb-6">
-                                    <h3 className="text-xl font-bold text-white mb-4 leading-tight group-hover:text-gfg-primary transition-colors pr-4">
-                                        {contest.name}
-                                    </h3>
+                                    <div className="space-y-4">
+                                        <h3 className="text-2xl font-black text-white tracking-tighter leading-tight group-hover:text-campus-primary transition-colors uppercase italic line-clamp-2">
+                                            {contest.title}
+                                        </h3>
+                                        <div className="flex flex-wrap gap-4 p-5 bg-black/40 rounded-[2rem] border border-white/5">
+                                            <div className="flex items-center gap-3">
+                                                <Calendar className="w-4 h-4 text-campus-primary" />
+                                                <span className="text-[10px] font-black uppercase text-slate-300 tracking-wider">
+                                                    {new Date(contest.startTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                                </span>
+                                            </div>
+                                            <div className="w-px h-4 bg-white/10" />
+                                            <div className="flex items-center gap-3">
+                                                <Clock className="w-4 h-4 text-campus-secondary" />
+                                                <span className="text-[10px] font-black uppercase text-slate-300 tracking-wider">
+                                                    {contest.duration}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-8 border-t border-white/5 mt-auto">
+                                        <div className="flex items-center justify-between mb-8">
+                                            <div>
+                                                <p className="text-[9px] font-black uppercase tracking-[0.3em] text-text-secondary mb-1">Time to Sync</p>
+                                                <p className="text-2xl font-black text-white italic tracking-tighter">
+                                                    {calculateTimeLeft(contest.startTime)}
+                                                </p>
+                                            </div>
+                                            <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-campus-primary border border-white/5 group-hover:border-campus-primary/30 transition-all">
+                                                <Trophy size={24} />
+                                            </div>
+                                        </div>
+                                        
+                                        <PrimaryButton 
+                                            href={contest.link} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            className="w-full py-5 text-[10px] flex justify-center items-center gap-4 rounded-2xl"
+                                        >
+                                            Initialize Uplink <ExternalLink size={16} />
+                                        </PrimaryButton>
+                                    </div>
                                     
-                                    <div className="space-y-3 mb-6">
-                                        <div className="flex items-center text-sm font-semibold text-gfg-text-muted group-hover:text-zinc-300 transition-colors">
-                                            <Calendar className="w-4 h-4 mr-3 text-gfg-primary" />
-                                            {contestDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                                        </div>
-                                        <div className="flex items-center text-sm font-semibold text-gfg-text-muted group-hover:text-zinc-300 transition-colors">
-                                            <Clock className="w-4 h-4 mr-3 text-sky-500" />
-                                            {contestDate.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' })} • {contest.duration}
-                                        </div>
-                                    </div>
-
-                                    {/* Timer */}
-                                    <div className="mb-8 p-4 bg-[#121212]/50 border border-white/5 rounded-xl">
-                                        <p className="text-[10px] uppercase font-black tracking-widest text-gfg-text-muted mb-2 text-center">Starts In</p>
-                                        <CountdownTimer targetDate={contest.date} />
+                                    {/* Abstract background symbol */}
+                                    <div className="absolute -bottom-10 -right-10 opacity-[0.03] group-hover:opacity-10 transition-opacity pointer-events-none">
+                                        <Cpu size={180} />
                                     </div>
                                 </div>
-
-                                {/* Action */}
-                                <a 
-                                    href={contest.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-auto w-full btn-premium flex items-center justify-center gap-2 group/btn py-3 border-none bg-white/5 hover:bg-gfg-primary/20 text-white"
-                                    style={{ background: 'rgba(255,255,255,0.05)' }}
-                                >
-                                    <span className="text-xs font-black uppercase tracking-widest">View Contest</span>
-                                    <ExternalLink className="w-4 h-4 group-hover/btn:-translate-y-1 group-hover/btn:translate-x-1 transition-transform" />
-                                </a>
-                            </motion.div>
+                            </GlassCard>
                         );
                     })}
                 </AnimatePresence>
             </motion.div>
 
             {filteredContests.length === 0 && (
-                <div className="text-center py-20 glass-card mx-auto max-w-md">
-                    <Calendar className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
-                    <h3 className="text-xl font-bold text-white">No contests found</h3>
-                    <p className="text-gfg-text-muted">No upcoming coding contests for {filter}.</p>
-                </div>
+                <motion.div 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-center py-40 bg-black/20 rounded-[5rem] border-2 border-dashed border-white/5"
+                >
+                    <Activity className="w-20 h-20 text-slate-800 mx-auto mb-8 animate-pulse" />
+                    <h3 className="text-4xl font-black text-white tracking-tighter mb-4 uppercase italic">Zero Active Protocols</h3>
+                    <p className="text-slate-500 font-bold uppercase tracking-[0.4em] text-[10px] italic">No upcoming incursions detected for {filter} Node.</p>
+                    <button 
+                        onClick={() => setFilter('All')} 
+                        className="mt-12 px-12 py-5 bg-white text-black rounded-[2rem] text-[11px] font-black uppercase tracking-[0.3em] hover:bg-campus-primary hover:text-white transition-all duration-500 shadow-2xl italic"
+                    >
+                        Reset Signal Feed
+                    </button>
+                </motion.div>
             )}
+            
+            {/* Background elements */}
+            <div className="fixed top-1/4 -right-40 w-[600px] h-[600px] bg-campus-primary/5 rounded-full blur-[150px] pointer-events-none" />
+            <div className="fixed bottom-1/4 -left-40 w-[600px] h-[600px] bg-campus-secondary/5 rounded-full blur-[150px] pointer-events-none" />
         </div>
     );
 };

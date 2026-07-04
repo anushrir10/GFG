@@ -28,8 +28,7 @@ import AvatarBuilder from './pages/AvatarBuilder';
 const AnimatedRoutes = () => {
   const location = useLocation();
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+      <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
@@ -56,7 +55,6 @@ const AnimatedRoutes = () => {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </AnimatePresence>
   );
 };
 
@@ -87,20 +85,20 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <div className="relative min-h-screen bg-[#121212] text-white overflow-x-hidden">
+        <div className="relative min-h-screen bg-campus-bg-darker text-white overflow-x-hidden">
           
-          {/* Effect 5: Floating Background Light Effect (Global) */}
+          {/* Global Background Blobs */}
           <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-            <div className="absolute top-[10%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-[#00a651]/5 rounded-full blur-[120px] animate-drift-1" />
-            <div className="absolute bottom-[20%] right-[10%] w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-[#00a651]/5 rounded-full blur-[100px] animate-drift-2" />
+            <div className="absolute top-[10%] left-[20%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-campus-primary/5 rounded-full blur-[120px] animate-fluid" />
+            <div className="absolute bottom-[20%] right-[10%] w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-campus-secondary/5 rounded-full blur-[100px] animate-fluid" style={{ animationDelay: '-4s' }} />
           </div>
 
-          {/* Effect 1: Cursor Glow Interaction */}
+          {/* Precision Cursor Glow */}
           {!isMobile && (
             <div 
               className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
               style={{
-                background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(0, 166, 81, 0.05), transparent 40%)`
+                background: `radial-gradient(800px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(99, 102, 241, 0.08), transparent 40%)`
               }}
             />
           )}

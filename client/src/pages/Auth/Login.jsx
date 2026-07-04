@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, LogIn, Github } from 'lucide-react';
+import { Mail, Lock, LogIn, Github, Sparkles } from 'lucide-react';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 
@@ -28,89 +28,92 @@ const LoginPage = () => {
             login(res.data);
             navigate('/dashboard');
         } catch (err) {
-            setError(err.response?.data?.message || 'Failed to login. Please check your credentials.');
+            setError(err.response?.data?.message || 'Authentication failed. Please check your credentials.');
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="relative min-h-screen bg-[#121212] flex justify-center items-center p-4 overflow-hidden">
-            {/* Animated Background: Falling Code Streaks */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                {[...Array(12)].map((_, i) => (
-                    <div 
-                        key={i}
-                        className="absolute w-[1px] bg-gradient-to-b from-transparent via-[#00a651] to-transparent shadow-[0_0_8px_#00a651] animate-code-fall opacity-0"
-                        style={{
-                            left: `${Math.random() * 100}%`,
-                            height: `${Math.random() * 30 + 20}%`,
-                            animationDuration: `${Math.random() * 5 + 8}s`,
-                            animationDelay: `${Math.random() * 5}s`
-                        }}
-                    />
-                ))}
+        <div className="relative min-h-screen bg-campus-bg-darker flex justify-center items-center p-4 overflow-hidden">
+            {/* Fluid Background Blobs */}
+            <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
+                <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-campus-primary/10 rounded-full blur-[120px] animate-fluid" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-campus-secondary/10 rounded-full blur-[140px] animate-fluid" style={{ animationDelay: '-5s' }} />
             </div>
 
-            <div className="relative z-10 bg-[#1e1e1e] border border-[#333] p-8 rounded-xl w-full max-w-md">
-                <div className="text-center mb-8">
-                    <h2 className="text-3xl font-bold text-white">Welcome Back</h2>
-                    <p className="text-gray-400 mt-2">Login to your GfG Hub account</p>
+            <div className="relative z-10 glass-card p-10 w-full max-w-md border-white/5 backdrop-blur-3xl shadow-2xl">
+                <div className="text-center mb-10">
+                    <div className="inline-flex w-16 h-16 bg-gradient-to-br from-campus-primary to-campus-secondary rounded-2xl items-center justify-center mb-6 shadow-lg shadow-campus-primary/20">
+                        <Sparkles className="text-white w-8 h-8" />
+                    </div>
+                    <h2 className="text-4xl font-black text-white tracking-tighter mb-2">Welcome Back</h2>
+                    <p className="text-slate-500 font-medium italic">Initialize your CampusOS session</p>
                 </div>
 
                 {error && (
-                    <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm text-center">
+                    <div className="mb-8 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-500 text-xs font-bold text-center uppercase tracking-widest">
                         {error}
                     </div>
                 )}
 
-                <form onSubmit={handleLogin} className="space-y-4">
+                <form onSubmit={handleLogin} className="space-y-5">
                     <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-1">Email</label>
-                        <input 
-                            type="email" 
-                            name="email"
-                            className="w-full px-4 py-2 bg-[#121212] border border-[#333] rounded-lg focus:outline-none focus:border-[#2f8d46] text-white"
-                            placeholder="student@university.edu"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-1">Password</label>
-                        <input 
-                            type="password" 
-                            name="password"
-                            className="w-full px-4 py-2 bg-[#121212] border border-[#333] rounded-lg focus:outline-none focus:border-[#2f8d46] text-white"
-                            placeholder="••••••••"
-                            value={formData.password}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-1">GitHub Profile URL (Optional)</label>
+                        <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest pl-1">Email Protocol</label>
                         <div className="relative">
-                            <Github className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                            <input 
+                                type="email" 
+                                name="email"
+                                className="input-glass pl-12"
+                                placeholder="name@campus.edu"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest pl-1">Access Key</label>
+                        <div className="relative">
+                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                            <input 
+                                type="password" 
+                                name="password"
+                                className="input-glass pl-12"
+                                placeholder="••••••••"
+                                value={formData.password}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest pl-1">GitHub Uplink (Optional)</label>
+                        <div className="relative">
+                            <Github className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                             <input 
                                 type="url" 
                                 name="githubUrl"
-                                className="w-full pl-10 pr-4 py-2 bg-[#121212] border border-[#333] rounded-lg focus:outline-none focus:border-[#2f8d46] text-white text-sm"
-                                placeholder="https://github.com/username"
+                                className="input-glass pl-12 text-sm"
+                                placeholder="github.com/identity"
                                 value={formData.githubUrl}
                                 onChange={handleChange}
                             />
                         </div>
                     </div>
                     
-                    <button type="submit" className="w-full py-3 bg-[#2f8d46] text-white rounded-lg hover:bg-[#226f34] transition-colors font-medium mt-6">
-                        Sign In
+                    <button type="submit" disabled={loading} className="w-full mt-8 py-4 btn-glass text-sm tracking-[0.3em] font-black uppercase flex items-center justify-center gap-3">
+                        {loading ? (
+                            <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                        ) : (
+                            <><LogIn size={18} /> Authenticate</>
+                        )}
                     </button>
                 </form>
 
-                <p className="text-center text-gray-400 mt-6 text-sm">
-                    Don't have an account? <Link to="/register" className="text-[#2f8d46] hover:underline">Register</Link>
+                <p className="text-center text-slate-500 mt-8 text-xs font-bold uppercase tracking-widest">
+                    New Builder? <Link to="/register" className="text-campus-primary hover:text-white transition-colors underline underline-offset-4 decoration-campus-primary/30">Register Node</Link>
                 </p>
             </div>
         </div>

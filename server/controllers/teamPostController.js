@@ -94,3 +94,23 @@ exports.getMyTeams = async (req, res) => {
         res.status(500).send('Server Error');
     }
 };
+
+exports.deletePost = async (req, res) => {
+    try {
+        const post = await TeamPost.findById(req.params.id);
+        if (!post) {
+            return res.status(404).json({ message: 'Post not found' });
+        }
+
+        // Check ownership
+        if (post.author.toString() !== req.user.id) {
+            return res.status(401).json({ message: 'User not authorized to delete this post' });
+        }
+
+        await TeamPost.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Post removed successfully' });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+};

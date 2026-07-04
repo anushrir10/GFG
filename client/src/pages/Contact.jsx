@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Linkedin, MessageSquare, Send, Phone, MapPin, Github } from 'lucide-react';
+import { Mail, Linkedin, MessageSquare, Send, Phone, MapPin, Github, User, ChevronRight, Globe, Zap, Sparkles } from 'lucide-react';
+import GlassCard from '../components/UI/GlassCard';
+import PrimaryButton from '../components/UI/PrimaryButton';
 
 const DiscordIcon = (props) => (
     <svg {...props} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -24,75 +24,66 @@ const Contact = () => {
         setTimeout(() => setSubmitted(false), 5000);
     };
 
-    const contactInfo = [
-        {
-            icon: Mail,
-            label: "Club Email",
-            value: "gfgclub.campus@university.edu",
-            link: "mailto:gfgclub.campus@university.edu",
-            color: "text-gfg-primary"
-        },
-        {
-            icon: User,
-            label: "Faculty Coordinator",
-            value: "coordinator@university.edu",
-            link: "mailto:coordinator@university.edu",
-            color: "text-blue-400"
-        },
-        {
-            icon: Phone,
-            label: "Technical Support",
-            value: "+91 98765 43210",
-            link: "tel:+919876543210",
-            color: "text-emerald-400"
-        }
-    ];
-
     const socialLinks = [
-        { icon: Linkedin, name: "LinkedIn", link: "#", color: "hover:text-blue-600" },
-        { icon: DiscordIcon, name: "Discord", link: "#", color: "hover:text-indigo-500" },
-        { icon: MessageSquare, name: "WhatsApp", link: "#", color: "hover:text-green-500" },
-        { icon: Github, name: "GitHub", link: "#", color: "hover:text-white" }
+        { icon: Linkedin, name: "LinkedIn", link: "#", color: "hover:text-blue-500 hover:bg-blue-500/10" },
+        { icon: DiscordIcon, name: "Discord", link: "#", color: "hover:text-indigo-500 hover:bg-indigo-500/10" },
+        { icon: MessageSquare, name: "WhatsApp", link: "#", color: "hover:text-emerald-500 hover:bg-emerald-500/10" },
+        { icon: Github, name: "GitHub", link: "#", color: "hover:text-white hover:bg-white/10" }
     ];
 
     return (
-        <div className="max-w-6xl mx-auto space-y-12 pb-20">
-            <div className="text-center space-y-4">
-                <h1 className="text-4xl md:text-5xl font-black text-white">Get in <span className="gradient-green">Touch</span></h1>
-                <p className="text-gfg-text-muted max-w-2xl mx-auto">Have questions? We're here to help. Reach out to us through any of the channels below or send us a message directly.</p>
+        <div className="max-w-7xl mx-auto space-y-20 pb-40 px-4 relative">
+            <div className="flex flex-col items-center text-center space-y-6 pt-10">
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="w-16 h-16 bg-gradient-to-br from-campus-primary to-campus-secondary rounded-2xl flex items-center justify-center shadow-xl shadow-campus-primary/20"
+                >
+                    <MessageSquare className="w-8 h-8 text-white" />
+                </motion.div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                >
+                    <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase">
+                        Link <span className="gradient-text italic">Establishment</span>
+                    </h1>
+                    <p className="text-slate-500 max-w-2xl mx-auto mt-4 font-black uppercase text-[10px] tracking-[0.4em] italic leading-relaxed">
+                        Establishing direct uplink protocols. Deploy your inquiries to the CampusOS central processing unit.
+                    </p>
+                </motion.div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
                 {/* Contact Information */}
-                <div className="space-y-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <motion.div 
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="glass-card p-8 space-y-4 border-white/5 shadow-lg group hover:border-gfg-primary/30 transition-all"
+                <div className="space-y-10 flex flex-col h-full">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <GlassCard 
+                            className="p-10 space-y-6 rounded-[3rem]"
                         >
-                            <Mail className="text-gfg-primary w-10 h-10 mb-2" />
-                            <h3 className="text-xl font-bold text-white">Email Us</h3>
-                            <p className="text-sm text-gfg-text-muted leading-relaxed">For general inquiries and membership details.</p>
-                            <a href="mailto:gfghub@campus.edu" className="block text-white font-bold hover:text-gfg-primary transition-colors">gfghub@campus.edu</a>
-                        </motion.div>
+                            <Mail className="text-campus-primary w-12 h-12 mb-2" />
+                            <h3 className="text-3xl font-black text-white tracking-tighter uppercase italic">General <span className="text-campus-primary italic">Uplink</span></h3>
+                            <p className="text-text-secondary text-xs font-medium italic leading-relaxed">Direct communication node for membership and general intelligence.</p>
+                            <a href="mailto:gfghub@campus.edu" className="inline-flex items-center gap-2 text-white font-black uppercase text-[10px] tracking-widest hover:text-campus-primary transition-colors pt-2">gfghub@campus.edu <ChevronRight size={14} /></a>
+                        </GlassCard>
 
-                        <motion.div 
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="glass-card p-8 space-y-4 border-white/5 shadow-lg group hover:border-blue-400/30 transition-all"
+                        <GlassCard 
+                            className="p-10 space-y-6 rounded-[3rem]"
                         >
-                            <MessageSquare className="text-blue-400 w-10 h-10 mb-2" />
-                            <h3 className="text-xl font-bold text-white">Faculty Support</h3>
-                            <p className="text-sm text-gfg-text-muted leading-relaxed">Direct contact for faculty coordination.</p>
-                            <a href="mailto:faculty@campus.edu" className="block text-white font-bold hover:text-blue-400 transition-colors">faculty@campus.edu</a>
-                        </motion.div>
+                            <User className="text-campus-secondary w-12 h-12 mb-2" />
+                            <h3 className="text-3xl font-black text-white tracking-tighter uppercase italic">Faculty <span className="text-campus-secondary italic">Access</span></h3>
+                            <p className="text-text-secondary text-xs font-medium italic leading-relaxed">Privileged access node for administrative and institutional coordination.</p>
+                            <a href="mailto:faculty@campus.edu" className="inline-flex items-center gap-2 text-white font-black uppercase text-[10px] tracking-widest hover:text-campus-secondary transition-colors pt-2">faculty@campus.edu <ChevronRight size={14} /></a>
+                        </GlassCard>
                     </div>
 
-                    <div className="glass-card p-8 space-y-6 border-white/5">
-                        <h3 className="text-xl font-bold text-white flex items-center gap-3">
-                            Connect with our Community
-                        </h3>
+                    <GlassCard className="p-10 space-y-8 rounded-[3.5rem] flex-1">
+                        <div className="flex items-center gap-4">
+                            <Zap className="text-campus-accent animate-pulse" size={24} />
+                            <h3 className="text-2xl font-black text-white tracking-tighter uppercase leading-tight">
+                                Social <span className="text-campus-accent italic">Frequency</span>
+                            </h3>
+                        </div>
                         <div className="flex flex-wrap gap-4">
                             {socialLinks.map((social, index) => (
                                 <motion.a
@@ -100,106 +91,105 @@ const Contact = () => {
                                     href={social.link}
                                     whileHover={{ scale: 1.1, y: -5 }}
                                     whileTap={{ scale: 0.9 }}
-                                    className={`w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center transition-all border border-white/10 ${social.color} hover:bg-white/10 hover:border-white/20`}
+                                    className={`w-16 h-16 bg-white/5 rounded-[1.25rem] flex items-center justify-center transition-all border border-white/10 ${social.color} hover:border-white/20 shadow-xl group`}
                                     title={social.name}
                                 >
-                                    <social.icon size={24} />
+                                    <social.icon size={28} className="transition-transform group-hover:scale-110" />
                                 </motion.a>
                             ))}
                         </div>
-                    </div>
-
-                    <div className="glass-card p-8 flex items-center gap-6 border-white/5">
-                        <div className="w-16 h-16 bg-rose-500/10 rounded-2xl flex items-center justify-center text-rose-500 shrink-0">
-                            <MapPin size={32} />
+                        <div className="pt-8 border-t border-white/5 flex items-center gap-8">
+                            <div className="w-20 h-20 bg-rose-500/10 rounded-3xl flex items-center justify-center text-rose-500 shrink-0 border border-rose-500/10 shadow-lg">
+                                <MapPin size={32} />
+                            </div>
+                            <div>
+                                <h4 className="text-xl font-black text-white tracking-tighter uppercase">Physical <span className="text-rose-500 italic">Node</span></h4>
+                                <p className="text-text-secondary text-xs font-medium italic leading-relaxed mt-1 line-clamp-2">CampusOS Hub, Neural Computing Lab, Block D, Sector 7G.</p>
+                            </div>
                         </div>
-                        <div>
-                            <h4 className="text-lg font-bold text-white">Campus Location</h4>
-                            <p className="text-gfg-text-muted text-sm leading-relaxed">GeeksforGeeks Hub, CS Innovation Center, Block D, 3rd Floor.</p>
-                        </div>
-                    </div>
+                    </GlassCard>
                 </div>
 
                 {/* Query Form */}
-                <motion.div 
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="glass-card p-8 md:p-10 border-gfg-primary/20 shadow-2xl relative overflow-hidden"
+                <GlassCard 
+                    className="p-10 md:p-16 relative overflow-hidden rounded-[4rem] group"
                 >
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-campus-primary/10 blur-[100px] -mr-32 -mt-32 pointer-events-none group-hover:bg-campus-primary/20 transition-all duration-1000" />
+                    
                     {submitted ? (
-                        <div className="space-y-6 py-10 text-center">
+                        <div className="space-y-8 py-20 text-center relative z-10 h-full flex flex-col justify-center">
                             <motion.div 
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1 }}
-                                className="w-20 h-20 bg-gfg-primary/20 rounded-full flex items-center justify-center mx-auto text-gfg-primary"
+                                initial={{ scale: 0, rotate: -45 }}
+                                animate={{ scale: 1, rotate: 0 }}
+                                className="w-24 h-24 bg-gradient-to-br from-campus-primary to-campus-secondary rounded-3xl flex items-center justify-center mx-auto text-white shadow-2xl"
                             >
-                                <Send size={32} />
+                                <Send size={40} />
                             </motion.div>
-                            <h3 className="text-3xl font-black text-white">Message Sent!</h3>
-                            <p className="text-gfg-text-muted text-lg">Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+                            <div className="space-y-4">
+                                <h3 className="text-4xl font-black text-white tracking-tighter uppercase italic">Signal <span className="gradient-text">Relayed</span></h3>
+                                <p className="text-text-secondary text-lg font-medium italic max-w-sm mx-auto">"Transmission successful. Our cognitive units will respond within 24 hours."</p>
+                            </div>
                             <button 
                                 onClick={() => setSubmitted(false)}
-                                className="px-8 py-3 bg-white/5 border border-white/10 rounded-xl text-white font-bold hover:bg-white/10 transition-all"
+                                className="mt-10 px-10 py-5 bg-white/5 border border-white/10 rounded-3xl text-white text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all shadow-xl active:scale-95 font-bold"
                             >
-                                Send another message
+                                New Transmission
                             </button>
                         </div>
                     ) : (
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <h3 className="text-2xl font-black text-white mb-8">Send us a <span className="gradient-green">Message</span></h3>
+                        <form onSubmit={handleSubmit} className="space-y-10 relative z-10 h-full flex flex-col justify-between">
+                            <div className="space-y-4">
+                                <h3 className="text-3xl font-black text-white tracking-tighter uppercase italic leading-none">Deploy <span className="gradient-text">Message</span></h3>
+                                <p className="text-text-secondary text-[10px] font-black tracking-[0.3em] uppercase">Phase 1: Input Intelligence</p>
+                            </div>
                             
-                            <div className="space-y-2">
-                                <label className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Your Name</label>
-                                <input 
-                                    required
-                                    type="text"
-                                    value={formData.name}
-                                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                                    placeholder="e.g. Rahul Sharma"
-                                    className="input-premium"
-                                />
+                            <div className="space-y-8 flex-1">
+                                <div className="space-y-3 group/field">
+                                    <label className="text-[9px] font-black uppercase tracking-[0.4em] text-text-secondary group-focus-within/field:text-campus-primary transition-colors">Neural Signature (Name)</label>
+                                    <input 
+                                        required
+                                        type="text"
+                                        value={formData.name}
+                                        onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                        placeholder="e.g. USER_01"
+                                        className="w-full bg-black/40 border border-white/5 rounded-2xl p-6 text-white text-sm outline-none focus:border-campus-primary/50 transition-all font-medium placeholder:text-slate-800 shadow-inner group-focus-within/field:bg-black/60"
+                                    />
+                                </div>
+
+                                <div className="space-y-3 group/field">
+                                    <label className="text-[9px] font-black uppercase tracking-[0.4em] text-text-secondary group-focus-within/field:text-campus-primary transition-colors">Uplink Address (Email)</label>
+                                    <input 
+                                        required
+                                        type="email"
+                                        value={formData.email}
+                                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                        placeholder="node@protocol.com"
+                                        className="w-full bg-black/40 border border-white/5 rounded-2xl p-6 text-white text-sm outline-none focus:border-campus-primary/50 transition-all font-medium placeholder:text-slate-800 shadow-inner group-focus-within/field:bg-black/60"
+                                    />
+                                </div>
+
+                                <div className="space-y-3 group/field">
+                                    <label className="text-[9px] font-black uppercase tracking-[0.4em] text-text-secondary group-focus-within/field:text-campus-primary transition-colors">Intelligence Data (Query)</label>
+                                    <textarea 
+                                        required
+                                        rows={6}
+                                        value={formData.message}
+                                        onChange={(e) => setFormData({...formData, message: e.target.value})}
+                                        placeholder="How can we help establish your presence?"
+                                        className="w-full bg-black/40 border border-white/5 rounded-3xl p-6 text-white text-sm outline-none focus:border-campus-primary/50 transition-all font-medium placeholder:text-slate-800 shadow-inner resize-none group-focus-within/field:bg-black/60"
+                                    />
+                                </div>
                             </div>
 
-                            <div className="space-y-2">
-                                <label className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Email Address</label>
-                                <input 
-                                    required
-                                    type="email"
-                                    value={formData.email}
-                                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                                    placeholder="e.g. rahul@example.com"
-                                    className="input-premium"
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <label className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Your Query</label>
-                                <textarea 
-                                    required
-                                    rows={5}
-                                    value={formData.message}
-                                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                                    placeholder="How can we help you today?"
-                                    className="input-premium resize-none"
-                                />
-                            </div>
-
-                            <button type="submit" className="btn-premium w-full py-4 flex items-center justify-center gap-3 text-sm font-black uppercase tracking-[0.2em]">
-                                Send Message <Send size={18} />
-                            </button>
+                            <PrimaryButton type="submit" className="w-full py-6 text-[11px]">
+                                Transmit Protocol <Send size={20} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform duration-500" />
+                            </PrimaryButton>
                         </form>
                     )}
-                </motion.div>
+                </GlassCard>
             </div>
         </div>
     );
 };
-
-// Simple User icon for contactInfo if needed, using Mail as placeholder in my component but better to use real icons
-const User = (props) => (
-    <svg {...props} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user">
-        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-    </svg>
-);
 
 export default Contact;
